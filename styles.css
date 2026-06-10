@@ -1,0 +1,539 @@
+/* AKASH COIN v3.0 - Main Styles */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html, body {
+  width: 100%;
+  height: 100%;
+  overflow-x: hidden;
+}
+
+body {
+  background: linear-gradient(135deg, #020617 0%, #0f172a 50%, #1e293b 100%);
+  background-attachment: fixed;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  color: #ffffff;
+  line-height: 1.6;
+  padding-bottom: 120px;
+}
+
+/* ========== HEADER ========== */
+.header {
+  text-align: center;
+  padding: 30px 20px;
+  background: linear-gradient(180deg, rgba(0, 0, 0, 0.5) 0%, rgba(0, 0, 0, 0.2) 100%);
+  border-bottom: 3px solid gold;
+  box-shadow: 0 8px 32px rgba(255, 215, 0, 0.15);
+}
+
+.logo {
+  width: 160px;
+  height: 160px;
+  border-radius: 50%;
+  border: 4px solid gold;
+  box-shadow: 0 0 40px rgba(255, 215, 0, 0.6), 0 0 80px rgba(255, 215, 0, 0.3);
+  animation: rotateLogoSpin 15s linear infinite;
+  object-fit: cover;
+  transition: transform 0.3s ease;
+}
+
+.logo:active {
+  transform: scale(0.95);
+}
+
+@keyframes rotateLogoSpin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+.title {
+  font-size: 48px;
+  font-weight: 900;
+  background: linear-gradient(135deg, #ffd700 0%, #ffed4e 50%, #fff176 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  margin-top: 15px;
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+  letter-spacing: 2px;
+}
+
+.subtitle {
+  font-size: 16px;
+  color: #ffd700;
+  font-weight: bold;
+  margin-top: 5px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.balance {
+  font-size: 64px;
+  font-weight: 900;
+  color: #ffd700;
+  margin-top: 20px;
+  text-shadow: 0 0 30px rgba(255, 215, 0, 0.8), 0 0 60px rgba(255, 215, 0, 0.4);
+  animation: pulseBalance 2s ease-in-out infinite;
+  letter-spacing: 1px;
+}
+
+@keyframes pulseBalance {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.05); }
+}
+
+.balance.update-animation {
+  animation: coinBounce 0.6s ease-out;
+}
+
+@keyframes coinBounce {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.3); }
+  100% { transform: scale(1); }
+}
+
+.level-info {
+  font-size: 18px;
+  color: #ffd700;
+  margin-top: 12px;
+  font-weight: bold;
+  letter-spacing: 0.5px;
+}
+
+.level-info span {
+  font-size: 24px;
+  color: #ffed4e;
+  font-weight: 900;
+}
+
+/* ========== MAIN CONTAINER ========== */
+.main-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 20px;
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+/* ========== MINE SECTION ========== */
+.mine-section {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 40px 20px;
+  margin-top: 20px;
+}
+
+.coin-btn {
+  width: 240px;
+  height: 240px;
+  border-radius: 50%;
+  cursor: pointer;
+  filter: drop-shadow(0 0 20px rgba(255, 215, 0, 0.6)) drop-shadow(0 0 40px rgba(255, 215, 0, 0.3));
+  transition: all 0.2s ease;
+  object-fit: cover;
+  border: 3px solid gold;
+}
+
+.coin-btn:active {
+  transform: scale(0.85);
+  filter: drop-shadow(0 0 10px rgba(255, 215, 0, 0.8));
+}
+
+.coin-btn:hover {
+  transform: scale(1.1);
+  filter: drop-shadow(0 0 30px rgba(255, 215, 0, 0.8)) drop-shadow(0 0 60px rgba(255, 215, 0, 0.4));
+}
+
+.mine-rate {
+  font-size: 20px;
+  color: #ffd700;
+  font-weight: bold;
+  margin-top: 20px;
+  text-shadow: 0 0 10px rgba(255, 215, 0, 0.6);
+  letter-spacing: 0.5px;
+}
+
+.mine-rate span {
+  font-size: 28px;
+  color: #ffed4e;
+  font-weight: 900;
+}
+
+/* ========== BUTTONS ========== */
+.buttons {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: 100%;
+  padding: 0 10px;
+  margin-top: 30px;
+}
+
+.btn {
+  width: 100%;
+  padding: 18px 20px;
+  border: none;
+  border-radius: 16px;
+  font-size: 18px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+  position: relative;
+  overflow: hidden;
+}
+
+.btn::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: rgba(255, 255, 255, 0.2);
+  transition: left 0.4s ease;
+}
+
+.btn:hover::before {
+  left: 100%;
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, #ffd700 0%, #ffed4e 100%);
+  color: #000;
+  font-size: 20px;
+  padding: 20px;
+}
+
+.btn-primary:active {
+  transform: scale(0.95);
+  box-shadow: 0 2px 8px rgba(255, 215, 0, 0.4);
+}
+
+.btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 25px rgba(255, 215, 0, 0.4);
+}
+
+.btn-secondary {
+  background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+  color: #ffd700;
+  border: 2px solid #ffd700;
+}
+
+.btn-secondary:active {
+  transform: scale(0.95);
+  box-shadow: 0 2px 8px rgba(255, 215, 0, 0.2);
+}
+
+.btn-secondary:hover {
+  transform: translateY(-2px);
+  background: linear-gradient(135deg, #1e293b 0%, #2d3748 100%);
+  box-shadow: 0 8px 25px rgba(255, 215, 0, 0.3);
+}
+
+/* ========== FOOTER ========== */
+.footer {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: linear-gradient(180deg, rgba(17, 24, 39, 0.95) 0%, rgba(17, 24, 39, 1) 100%);
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  padding: 12px 0;
+  border-top: 3px solid gold;
+  box-shadow: 0 -8px 32px rgba(255, 215, 0, 0.15);
+  z-index: 100;
+  backdrop-filter: blur(10px);
+}
+
+.footer-link {
+  flex: 1;
+  text-align: center;
+  padding: 12px;
+  font-size: 20px;
+  color: #ffffff;
+  text-decoration: none;
+  transition: all 0.3s ease;
+  cursor: pointer;
+  border-radius: 10px;
+}
+
+.footer-link:hover,
+.footer-link.active {
+  color: #ffd700;
+  background: rgba(255, 215, 0, 0.1);
+}
+
+/* ========== MODAL ========== */
+.modal-overlay {
+  display: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.7);
+  backdrop-filter: blur(5px);
+  z-index: 200;
+}
+
+.modal-overlay.show {
+  display: block;
+}
+
+.modal {
+  display: none;
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%) scale(0.9);
+  background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+  border: 2px solid gold;
+  border-radius: 20px;
+  padding: 30px 25px;
+  max-width: 90%;
+  width: 100%;
+  max-height: 80vh;
+  overflow-y: auto;
+  box-shadow: 0 20px 60px rgba(255, 215, 0, 0.3), 0 0 60px rgba(255, 215, 0, 0.15);
+  z-index: 201;
+  animation: modalSlide 0.3s ease forwards;
+}
+
+.modal.show {
+  display: block;
+}
+
+@keyframes modalSlide {
+  from {
+    transform: translate(-50%, -50%) scale(0.9);
+    opacity: 0;
+  }
+  to {
+    transform: translate(-50%, -50%) scale(1);
+    opacity: 1;
+  }
+}
+
+.modal-close {
+  position: absolute;
+  top: 15px;
+  right: 15px;
+  background: none;
+  border: none;
+  font-size: 28px;
+  color: gold;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  padding: 5px;
+}
+
+.modal-close:hover {
+  transform: rotate(90deg);
+  color: #ffed4e;
+}
+
+.modal-content {
+  color: #ffffff;
+  line-height: 1.8;
+}
+
+.modal-content h2 {
+  color: #ffd700;
+  margin-top: 0;
+  margin-bottom: 15px;
+  font-size: 26px;
+  text-align: center;
+}
+
+.modal-content p {
+  margin: 10px 0;
+  font-size: 16px;
+}
+
+.modal-content input,
+.modal-content textarea {
+  width: 100%;
+  padding: 12px;
+  margin-top: 10px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 2px solid gold;
+  border-radius: 10px;
+  color: white;
+  font-size: 16px;
+  resize: none;
+}
+
+.modal-content input:focus,
+.modal-content textarea:focus {
+  outline: none;
+  background: rgba(255, 255, 255, 0.1);
+  box-shadow: 0 0 20px rgba(255, 215, 0, 0.3);
+}
+
+.copy-btn {
+  background: linear-gradient(135deg, #ffd700 0%, #ffed4e 100%);
+  color: #000;
+  border: none;
+  padding: 12px 20px;
+  border-radius: 10px;
+  font-weight: bold;
+  cursor: pointer;
+  margin-top: 15px;
+  width: 100%;
+  transition: all 0.3s ease;
+}
+
+.copy-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 15px rgba(255, 215, 0, 0.4);
+}
+
+.copy-btn:active {
+  transform: translateY(0);
+}
+
+/* ========== STATS TABLE ========== */
+.stats-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 15px;
+  margin-top: 20px;
+}
+
+.stat-box {
+  background: rgba(255, 215, 0, 0.05);
+  border: 2px solid gold;
+  border-radius: 12px;
+  padding: 15px;
+  text-align: center;
+}
+
+.stat-label {
+  color: #b8a520;
+  font-size: 14px;
+  margin-bottom: 8px;
+}
+
+.stat-value {
+  color: #ffd700;
+  font-size: 24px;
+  font-weight: 900;
+}
+
+/* ========== RESPONSIVE ========== */
+@media (max-width: 600px) {
+  .title {
+    font-size: 36px;
+  }
+  
+  .balance {
+    font-size: 48px;
+  }
+  
+  .logo {
+    width: 140px;
+    height: 140px;
+  }
+  
+  .coin-btn {
+    width: 200px;
+    height: 200px;
+  }
+  
+  .btn {
+    font-size: 16px;
+    padding: 16px 18px;
+  }
+  
+  .btn-primary {
+    font-size: 18px;
+    padding: 18px;
+  }
+  
+  .modal {
+    padding: 20px 15px;
+    border-radius: 15px;
+  }
+  
+  .modal-content h2 {
+    font-size: 22px;
+  }
+}
+
+@media (max-width: 400px) {
+  .title {
+    font-size: 28px;
+  }
+  
+  .balance {
+    font-size: 40px;
+  }
+  
+  .logo {
+    width: 120px;
+    height: 120px;
+  }
+  
+  .coin-btn {
+    width: 180px;
+    height: 180px;
+  }
+  
+  .btn {
+    font-size: 14px;
+    padding: 14px 16px;
+  }
+  
+  .footer-link {
+    font-size: 18px;
+    padding: 10px;
+  }
+  
+  body {
+    padding-bottom: 100px;
+  }
+}
+
+/* ========== ANIMATIONS ========== */
+.bounce {
+  animation: bounce 0.6s ease-out;
+}
+
+@keyframes bounce {
+  0% {
+    transform: scale(1) translateY(0);
+  }
+  50% {
+    transform: scale(1.2) translateY(-10px);
+  }
+  100% {
+    transform: scale(1) translateY(0);
+  }
+}
+
+.flash {
+  animation: flash 0.5s ease;
+}
+
+@keyframes flash {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.5;
+  }
+}
